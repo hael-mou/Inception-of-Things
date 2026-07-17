@@ -1,0 +1,110 @@
+
+# =========================
+# macOS
+# =========================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# =========================
+# Ruby
+# =========================
+*.gem
+*.rbc
+.bundle/
+vendor/bundle/
+vendor/cache/
+.yardoc
+_yardoc/
+doc/
+rdoc/
+coverage/
+.byebug_history
+
+# Ruby version managers
+.rbenv-version
+.ruby-version
+.ruby-gemset
+
+# Bundler
+Gemfile.lock
+
+# Logs and temp files
+log/
+tmp/
+*.log
+*.pid
+*.seed
+*.swp
+*.swo
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# =========================
+# Vagrant
+# =========================
+.vagrant/
+*.box
+
+# VirtualBox files
+*.vdi
+*.vmdk
+*.vbox
+*.vbox-prev
+
+# =========================
+# Kubernetes
+# =========================
+
+# Secrets and configs
+*.kubeconfig
+kubeconfig
+kubeconfig.yaml
+secrets.yaml
+secret.yaml
+*-secret.yaml
+*.secret.yaml
+
+# Generated manifests
+generated/
+rendered/
+
+# Helm
+charts/**/tmpcharts/
+charts/**/charts/
+helmfile.lock
+*.tgz
+
+# Kustomize build output
+kustomize-build.yaml
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Terraform (if used with k8s)
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+
+# =========================
+# Misc
+# =========================
+node_modules/
+dist/
+build/
+.cache/
+
+
+*.tar
+*.tar.gz
+*.zip
