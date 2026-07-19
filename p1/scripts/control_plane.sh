@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 set -e
 
@@ -19,5 +20,3 @@ sh -
 echo "Setting up aliases..."
 
 echo "alias k='kubectl'" >> /home/vagrant/.bashrc
-
-unset K3S_TOKEN

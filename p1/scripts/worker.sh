@@ -1,6 +1,6 @@
 
 #!/usr/bin/env bash
-set -eux
+set -e
 
 export INSTALL_K3S_VERSION="v1.36.2+k3s1"
 
@@ -22,5 +22,3 @@ K3S_URL="https://${CONTROL_PLANE_PRIVATE_IP}:6443" \
 K3S_TOKEN="${K3S_TOKEN}" \
 INSTALL_K3S_EXEC="agent --node-ip=${NODE_PRIVATE_IP}" \
 sh -
-
-unset K3S_TOKEN
