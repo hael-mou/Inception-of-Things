@@ -1,0 +1,91 @@
+
+# ============================================================
+# Global configuration 
+# ============================================================
+
+# Vagrant box :
+BOX_NAME      = "bento/ubuntu-24.04"
+BOX_VERSION   = "202510.26.0"
+
+# Hardware resources for each VM :
+MEMORY_RAM    = 1024
+CPU           = 1
+
+# scripts Path:
+CONTROL_PLANE_SCRIPT = "scripts/control_plane.sh"
+WORKER_SCRIPT        = "scripts/worker.sh"
+
+# K3s Token: used to join the cluster
+TOKEN_FILE = ".token"
+
+# ============================================================
+# Cluster nodes configuration
+# ============================================================
+
+# cluster nodes: the first node is the master and other
+# are the workers 
+NODES = [
+    {
+        name: "hael-mouS",
+        private_ip: "192.168.56.110",
+    }
+]
+
+
+# ============================================================
+# K3s Generate/Load token
+# ============================================================
+
+require "securerandom"
+
+if File.exist?(TOKEN_FILE)
+  K3S_TOKEN = File.read(TOKEN_FILE).strip
+else
+  K3S_TOKEN = SecureRandom.hex(32)
+  File.write(TOKEN_FILE, K3S_TOKEN)
+end
+
+
+# ============================================================
+# Vagrant configuration 
+# ============================================================
+
+Vagrant.configure("2") do |config|
+
+    NODES.each_with_index do |node, index|
+        is_control_plane = index.zero?
+
+        config.vm.define node[:name] do |node_config|
+            node_config.vm.box = BOX_NAME
+            node_config.vm.box_version = BOX_VERSION
+            node_config.vm.hostname = node[:name]
+            node_config.vm.network "private_network", ip: node[:private_ip]
+
+            node_config.vm.provider "virtualbox" do |vb|
+                vb.name = "#{node[:name]} Machine"
+                vb.gui = false
+                vb.memory = MEMORY_RAM
+                vb.cpus = CPU
+            end
+
+            node_config.vm.provision "shell",
+                path: is_control_plane ? CONTROL_PLANE_SCRIPT : WORKER_SCRIPT,
+                privileged: true,
+                env: {
+                    "K3S_TOKEN" => K3S_TOKEN,
+                    "NODE_PRIVATE_IP" => node[:private_ip],
+                    "CONTROL_PLANE_PRIVATE_IP" => NODES.first[:private_ip]
+                }
+        end
+    end
+
+    config.trigger.after :up do |trigger|
+        trigger.name = "deploy/update application"
+
+        trigger.run = {
+            path: "scripts/deploy.sh",
+            args: [ NODES.first[:private_ip] ]
+        }
+    end
+
+end
