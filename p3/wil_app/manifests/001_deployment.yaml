@@ -20,6 +20,9 @@ spec:
         spec:
             containers:
                 - name: wil-app
-                  image: "wil42/playground:v1"
+                  image: "hashicorp/http-echo:1.0"
+                  args:
+                    - "-listen=:8888"
+                    - "-text={\"status\":\"ok\",\"message\":\"v1\"}"
                   ports:
                     - containerPort: 8888
