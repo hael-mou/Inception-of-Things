@@ -30,7 +30,7 @@ cd /vagrant
 echo "Install ArgoCD..."
 sudo kubectl create ns argocd --dry-run=client -o yaml | sudo kubectl apply -f -
 sudo kubectl apply -n argocd -f config/argocd
-sudo kubectl wait --for=condition=Available deploy --all --timeout=600s -n argocd
+sudo kubectl wait --for=condition=Available deploy --all --timeout=600s -n argocd || echo "Some pod may not be ready yet"
 
 echo "get admin password..."
 sudo kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d > config/pass
