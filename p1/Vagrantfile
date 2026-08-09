@@ -30,7 +30,7 @@ NODES = [
         private_ip: "192.168.56.110",
     },
     {
-        name: "ndahibWS",
+        name: "ndahibSW",
         private_ip: "192.168.56.111",
     }
 ]
