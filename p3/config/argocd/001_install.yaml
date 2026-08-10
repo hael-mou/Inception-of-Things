@@ -22362,10 +22362,6 @@ spec:
       - args:
         - /usr/local/bin/argocd-server
         - --insecure
-        - --rootpath
-        - /argocd
-        - --basehref
-        - /argocd
         env:
         - name: REDIS_PASSWORD
           valueFrom:

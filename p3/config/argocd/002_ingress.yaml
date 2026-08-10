@@ -4,6 +4,7 @@ kind: Ingress
 
 metadata:
   name: argocd-ingress
+  namespace: argocd
   labels:
     app: argocd
   annotations:
@@ -11,9 +12,10 @@ metadata:
 
 spec:
   rules:
-    - http:
+    - host: argocd.local
+      http:
         paths:
-          - path: /argocd
+          - path: /
             pathType: Prefix
             backend:
               service:
