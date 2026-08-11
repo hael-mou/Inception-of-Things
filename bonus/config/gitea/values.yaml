@@ -1,0 +1,27 @@
+gitea:
+  admin:
+    username: ""
+    email: ""
+  config:
+    server:
+      ROOT_URL: "http://192.168.56.115/"
+
+postgresql-ha:
+  enabled: false
+
+postgresql:
+  enabled: true
+  auth:
+    username: ""
+    database: gitea
+
+persistence:
+  enabled: true
+
+ingress:
+  enabled: true
+  hosts:
+    - host: ""
+      paths:
+        - path: /
+          pathType: Prefix

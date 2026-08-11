@@ -1,0 +1,46 @@
+
+# ============================================================
+# Global configuration 
+# ============================================================
+
+# Vagrant box :
+BOX_NAME      = "bento/ubuntu-24.04"
+BOX_VERSION   = "202510.26.0"
+ARCH          = "arm64"
+OS            = "linux"
+
+# Hardware resources for each VM :
+MEMORY_RAM    = 4096
+CPU           = 3
+
+# ============================================================
+# Vagrant configuration 
+# ============================================================
+
+Vagrant.configure("2") do |config|
+    
+    # == vm definition ==
+    config.vm.box = BOX_NAME
+    config.vm.box_version = BOX_VERSION
+    config.vm.hostname = "bonus"
+
+    # == network and ports ===
+    config.vm.network "private_network", ip: "192.168.56.115"
+
+    # == provider ==
+    config.vm.provider "virtualbox" do |vb|
+        vb.name = "bonus"
+        vb.gui = false
+        vb.memory = MEMORY_RAM
+        vb.cpus = CPU
+    end
+
+    # == setup script ==
+    config.vm.provision "shell",
+        path: "scripts/setup.sh",
+        privileged: true,
+        env: {
+            "OS" => OS,
+            "ARCH" => ARCH
+        }
+end
