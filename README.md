@@ -59,9 +59,9 @@ vagrant up
 ```
 This project deploys the sample applications and their services/ingresses.
 
-You can access the apps1 at http://app1.com
-You can access the apps2 at http://app2.com
-You can access the apps3 at http://app3.com
+- You can access the apps1 at http://app1.com
+- You can access the apps2 at http://app2.com
+- You can access the apps3 at http://app3.com
 
 ### Project 3: (p3)
 
@@ -71,8 +71,8 @@ vagrant up
 ```
 This creates the ArgoCD environment and installs the GitOps project.
 
-You can access the ArgoCD UI at http://argocd.local
-You can access the GitOps project at http://wil.local
+- You can access the ArgoCD UI at http://argocd.local
+- You can access the GitOps project at http://wil.local
 
 ### bonus
 
@@ -83,9 +83,9 @@ vagrant up
 
 This project adds the optional Gitea/ArgoCD workflow used for Git-based delivery.
 
-You can access the Gitea UI at http://192.168.56.115
-You can access the ArgoCD UI at http://argocd.local
-You can access the GitOps project at http://wil.local
+- You can access the Gitea UI at http://192.168.56.115
+- You can access the ArgoCD UI at http://argocd.local
+- You can access the GitOps project at http://wil.local
 
 ## Architecture and box notes
 
