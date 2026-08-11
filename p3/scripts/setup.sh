@@ -35,8 +35,8 @@ sudo kubectl wait --for=condition=Available deploy --all --timeout=600s -n argoc
 echo "get admin password..."
 sudo kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d > config/pass
 
-echo "deploying dev apps..."
+echo "deploying wil project..."
 sudo kubectl create ns dev --dry-run=client -o yaml | sudo kubectl apply -f -
-sudo kubectl apply -f config/dev_apps
+sudo kubectl apply -f config/wil-project/argcd-app.yaml
 
 echo "all setup done..."

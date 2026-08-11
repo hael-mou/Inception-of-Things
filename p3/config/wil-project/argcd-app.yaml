@@ -11,7 +11,7 @@ spec:
     source:
         repoURL: https://github.com/hael-mou/Inception-of-Things.git
         targetRevision: HEAD
-        path: p3/wil_app/manifests
+        path: p3/config/wil-project/manifests
     destination:
         server: https://kubernetes.default.svc
         namespace: dev
