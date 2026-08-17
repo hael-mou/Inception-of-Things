@@ -6,7 +6,7 @@ metadata:
     name: wil-app-deployment
 
 spec:
-    replicas: 1
+    replicas: 3
 
     selector:
         matchLabels:
@@ -23,6 +23,6 @@ spec:
                   image: "hashicorp/http-echo:1.0"
                   args:
                     - "-listen=:8888"
-                    - "-text={\"status\":\"ok\",\"message\":\"v1\"}"
+                    - "-text={\"status\":\"ok\",\"message\":\"v2\"}"
                   ports:
                     - containerPort: 8888
